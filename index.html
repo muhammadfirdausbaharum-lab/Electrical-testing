@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electrical Circuit Testing Activity</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #172033;
+  }
+  header {
+    background: #123b66;
+    color: white;
+    padding: 18px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 5px; font-size: 26px; }
+  header p { margin: 0; opacity: .9; }
+
+  .wrap {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 15px 35px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.08);
+    margin-bottom: 18px;
+  }
+
+  .instructions {
+    background: #eaf4ff;
+    border-left: 5px solid #1473e6;
+  }
+
+  .circuit {
+    position: relative;
+    height: 300px;
+    background: #fafafa;
+    border: 2px solid #d7dce3;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .wire {
+    position: absolute;
+    background: #333;
+    height: 5px;
+  }
+
+  .top-left { left: 120px; top: 75px; width: 210px; }
+  .top-right { left: 450px; top: 75px; width: 210px; }
+  .right { left: 658px; top: 75px; width: 5px; height: 150px; }
+  .bottom { left: 120px; top: 220px; width: 543px; }
+  .left { left: 120px; top: 75px; width: 5px; height: 150px; }
+
+  .battery {
+    position: absolute;
+    left: 85px;
+    top: 125px;
+    width: 75px;
+    text-align: center;
+  }
+  .battery-icon {
+    font-size: 44px;
+    font-weight: bold;
+    color: #123b66;
+  }
+
+  .switch-box {
+    position: absolute;
+    left: 320px;
+    top: 43px;
+    width: 145px;
+    text-align: center;
+  }
+
+  .switch {
+    margin-top: 8px;
+    background: #d9534f;
+    color: white;
+    border: 0;
+    padding: 11px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .switch.on { background: #238636; }
+
+  .lamp {
+    position: absolute;
+    right: 70px;
+    top: 108px;
+    width: 100px;
+    text-align: center;
+  }
+
+  .bulb {
+    width: 65px;
+    height: 65px;
+    margin: auto;
+    border-radius: 50%;
+    border: 5px solid #555;
+    background: #ddd;
+    transition: .3s;
+  }
+
+  .bulb.on {
+    background: #ffe55c;
+    box-shadow: 0 0 18px 7px rgba(255, 219, 58, .65);
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+  }
+
+  button.test {
+    padding: 14px;
+    border: 0;
+    border-radius: 9px;
+    background: #1473e6;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  button.test:hover { background: #0e5fbd; }
+
+  .meter {
+    background: #222;
+    color: #41f46b;
+    font-family: monospace;
+    font-size: 28px;
+    text-align: center;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 15px;
+  }
+
+  .feedback {
+    margin-top: 12px;
+    padding: 13px;
+    border-radius: 8px;
+    background: #fff5d6;
+    line-height: 1.5;
+  }
+
+  .question {
+    margin-top: 15px;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+  }
+
+  select {
+    width: 100%;
+    padding: 10px;
+    margin: 7px 0;
+    border-radius: 7px;
+    border: 1px solid #aaa;
+  }
+
+  .check {
+    padding: 10px 18px;
+    background: #123b66;
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  @media(max-width:650px) {
+    .circuit { transform-origin: top left; }
+    .controls { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚡ Electrical Testing Practice</h1>
+  <p>Simple Switch–Lamp Circuit</p>
+</header>
+
+<div class="wrap">
+
+  <div class="card instructions">
+    <strong>Student Task</strong>
+    <ol>
+      <li>Identify the power source, switch and lamp.</li>
+      <li>Operate the switch and observe the lamp.</li>
+      <li>Perform the virtual electrical tests.</li>
+      <li>Record and interpret the results.</li>
+    </ol>
+    <strong>Safety:</strong> This is a simulation. Actual electrical testing must follow the required safe isolation and testing procedures.
+  </div>
+
+  <div class="card">
+    <h2>1. Operate the Circuit</h2>
+
+    <div class="circuit">
+      <div class="wire top-left"></div>
+      <div class="wire top-right"></div>
+      <div class="wire right"></div>
+      <div class="wire bottom"></div>
+      <div class="wire left"></div>
+
+      <div class="battery">
+        <div class="battery-icon">🔋</div>
+        <strong>12 V</strong><br>
+        Power Source
+      </div>
+
+      <div class="switch-box">
+        <strong>Switch S1</strong><br>
+        <button id="switchBtn" class="switch" onclick="toggleSwitch()">OPEN</button>
+      </div>
+
+      <div class="lamp">
+        <div id="bulb" class="bulb"></div>
+        <strong>Lamp L1</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Test the Circuit</h2>
+    <p>Select a test and observe the simulated meter reading.</p>
+
+    <div class="controls">
+      <button class="test" onclick="testSupply()">⚡ Measure Supply Voltage</button>
+      <button class="test" onclick="testLamp()">💡 Measure Across Lamp</button>
+      <button class="test" onclick="testSwitch()">🔘 Measure Across Switch</button>
+      <button class="test" onclick="continuity()">🔊 Lamp Continuity Test</button>
+    </div>
+
+    <div id="meter" class="meter">--.--</div>
+
+    <div id="feedback" class="feedback">
+      Select a test to begin.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Interpret the Test Result</h2>
+
+    <div class="question">
+      <label><strong>If the switch is OPEN, what should happen to the lamp?</strong></label>
+      <select id="answer">
+        <option value="">Select your answer</option>
+        <option value="on">Lamp should illuminate</option>
+        <option value="off">Lamp should not illuminate</option>
+        <option value="short">Circuit should short circuit</option>
+      </select>
+      <button class="check" onclick="checkAnswer()">Check Answer</button>
+    </div>
+
+    <div id="answerFeedback" class="feedback">
+      Your feedback will appear here.
+    </div>
+  </div>
+
+</div>
+
+<script>
+let switchClosed = false;
+
+function toggleSwitch() {
+  switchClosed = !switchClosed;
+
+  const btn = document.getElementById("switchBtn");
+  const bulb = document.getElementById("bulb");
+
+  if (switchClosed) {
+    btn.innerText = "CLOSED";
+    btn.classList.add("on");
+    bulb.classList.add("on");
+  } else {
+    btn.innerText = "OPEN";
+    btn.classList.remove("on");
+    bulb.classList.remove("on");
+  }
+
+  document.getElementById("meter").innerText = "--.--";
+  document.getElementById("feedback").innerText =
+    switchClosed
+      ? "Switch S1 is CLOSED. The circuit is complete and current can flow."
+      : "Switch S1 is OPEN. The circuit is incomplete.";
+}
+
+function testSupply() {
+  document.getElementById("meter").innerText = "12.0 V";
+  document.getElementById("feedback").innerText =
+    "Supply test: 12.0 V is available from the power source.";
+}
+
+function testLamp() {
+  if (switchClosed) {
+    document.getElementById("meter").innerText = "12.0 V";
+    document.getElementById("feedback").innerText =
+      "12 V is measured across the lamp. The lamp is receiving the supply voltage.";
+  } else {
+    document.getElementById("meter").innerText = "0.0 V";
+    document.getElementById("feedback").innerText =
+      "0 V is measured across the lamp because the open switch has interrupted the circuit.";
+  }
+}
+
+function testSwitch() {
+  if (switchClosed) {
+    document.getElementById("meter").innerText = "0.0 V";
+    document.getElementById("feedback").innerText =
+      "A good CLOSED switch has approximately 0 V across it.";
+  } else {
+    document.getElementById("meter").innerText = "12.0 V";
+    document.getElementById("feedback").innerText =
+      "The supply voltage appears across the OPEN switch because it is interrupting the circuit.";
+  }
+}
+
+function continuity() {
+  document.getElementById("meter").innerText = "✓ BEEP";
+  document.getElementById("feedback").innerText =
+    "Simulation: the lamp filament has continuity. In actual work, continuity testing must be carried out with the circuit safely de-energised.";
+}
+
+function checkAnswer() {
+  const answer = document.getElementById("answer").value;
+  const box = document.getElementById("answerFeedback");
+
+  if (answer === "off") {
+    box.innerHTML =
+      "✅ <strong>Correct.</strong> An open switch breaks the circuit, preventing current from flowing through the lamp.";
+  } else if (answer === "") {
+    box.innerText = "Select an answer first.";
+  } else {
+    box.innerHTML =
+      "❌ <strong>Try again.</strong> Think about whether current has a complete path when the switch is open.";
+  }
+}
+</script>
+
+</body>
+</html>
