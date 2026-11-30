@@ -3,185 +3,382 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Electrical Circuit Testing Activity</title>
+
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f7fb;
-    color: #172033;
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #172033;
+}
+
+header {
+  background: #123b66;
+  color: white;
+  padding: 18px 12px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 5px;
+  font-size: 25px;
+}
+
+header p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.wrap {
+  width: min(900px, 100%);
+  margin: 20px auto;
+  padding: 0 14px 35px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.08);
+  margin-bottom: 18px;
+}
+
+.instructions {
+  background: #eaf4ff;
+  border-left: 5px solid #1473e6;
+}
+
+/* -------------------------
+   RESPONSIVE CIRCUIT
+-------------------------- */
+
+.circuit-area {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.circuit {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  aspect-ratio: 16 / 8;
+  min-height: 270px;
+  background: #fafafa;
+  border: 2px solid #d7dce3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Main circuit wire */
+.wire-top-left {
+  position: absolute;
+  top: 23%;
+  left: 14%;
+  width: 29%;
+  height: 5px;
+  background: #333;
+}
+
+.wire-top-right {
+  position: absolute;
+  top: 23%;
+  left: 57%;
+  width: 29%;
+  height: 5px;
+  background: #333;
+}
+
+.wire-right {
+  position: absolute;
+  top: 23%;
+  right: 14%;
+  width: 5px;
+  height: 55%;
+  background: #333;
+}
+
+.wire-bottom {
+  position: absolute;
+  bottom: 22%;
+  left: 14%;
+  width: 72%;
+  height: 5px;
+  background: #333;
+}
+
+.wire-left {
+  position: absolute;
+  top: 23%;
+  left: 14%;
+  width: 5px;
+  height: 55%;
+  background: #333;
+}
+
+/* POWER SOURCE */
+
+.battery {
+  position: absolute;
+  left: 4%;
+  top: 38%;
+  width: 20%;
+  text-align: center;
+  z-index: 3;
+}
+
+.battery-icon {
+  font-size: clamp(35px, 7vw, 55px);
+}
+
+.battery strong {
+  display: block;
+  margin-top: 2px;
+}
+
+/* SWITCH */
+
+.switch-box {
+  position: absolute;
+  left: 39%;
+  top: 8%;
+  width: 22%;
+  text-align: center;
+  z-index: 4;
+}
+
+.switch {
+  margin-top: 7px;
+  background: #d9534f;
+  color: white;
+  border: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  min-width: 90px;
+}
+
+.switch.on {
+  background: #238636;
+}
+
+/* LAMP */
+
+.lamp {
+  position: absolute;
+  right: 3%;
+  top: 35%;
+  width: 23%;
+  text-align: center;
+  z-index: 3;
+}
+
+.bulb {
+  width: clamp(50px, 10vw, 70px);
+  height: clamp(50px, 10vw, 70px);
+  margin: auto;
+  border-radius: 50%;
+  border: 5px solid #555;
+  background: #ddd;
+  transition: .3s;
+}
+
+.bulb.on {
+  background: #ffe55c;
+  box-shadow: 0 0 18px 7px rgba(255,219,58,.65);
+}
+
+/* -------------------------
+   TEST CONTROLS
+-------------------------- */
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+}
+
+button.test {
+  padding: 14px;
+  border: 0;
+  border-radius: 9px;
+  background: #1473e6;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button.test:hover {
+  background: #0e5fbd;
+}
+
+.meter {
+  background: #222;
+  color: #41f46b;
+  font-family: monospace;
+  font-size: 28px;
+  text-align: center;
+  border-radius: 10px;
+  padding: 18px;
+  margin-top: 15px;
+}
+
+.feedback {
+  margin-top: 12px;
+  padding: 13px;
+  border-radius: 8px;
+  background: #fff5d6;
+  line-height: 1.5;
+}
+
+.question {
+  margin-top: 15px;
+  border-top: 1px solid #ddd;
+  padding-top: 15px;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  font-size: 16px;
+  border-radius: 7px;
+  border: 1px solid #aaa;
+}
+
+.check {
+  padding: 12px 18px;
+  background: #123b66;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+/* -------------------------
+   PHONE VIEW
+-------------------------- */
+
+@media (max-width: 600px) {
+
+  header h1 {
+    font-size: 20px;
   }
-  header {
-    background: #123b66;
-    color: white;
-    padding: 18px;
-    text-align: center;
-  }
-  header h1 { margin: 0 0 5px; font-size: 26px; }
-  header p { margin: 0; opacity: .9; }
 
   .wrap {
-    max-width: 900px;
-    margin: 20px auto;
-    padding: 0 15px 35px;
+    margin-top: 12px;
+    padding: 0 10px 30px;
   }
 
   .card {
-    background: white;
-    border-radius: 14px;
-    padding: 20px;
-    box-shadow: 0 4px 16px rgba(0,0,0,.08);
-    margin-bottom: 18px;
+    padding: 15px;
+    border-radius: 12px;
   }
 
-  .instructions {
-    background: #eaf4ff;
-    border-left: 5px solid #1473e6;
+  .card h2 {
+    font-size: 21px;
   }
 
   .circuit {
-    position: relative;
-    height: 300px;
-    background: #fafafa;
-    border: 2px solid #d7dce3;
-    border-radius: 12px;
-    overflow: hidden;
+    min-height: 230px;
+    aspect-ratio: 1.45 / 1;
   }
 
-  .wire {
-    position: absolute;
-    background: #333;
-    height: 5px;
+  .wire-top-left {
+    left: 17%;
+    width: 24%;
   }
 
-  .top-left { left: 120px; top: 75px; width: 210px; }
-  .top-right { left: 450px; top: 75px; width: 210px; }
-  .right { left: 658px; top: 75px; width: 5px; height: 150px; }
-  .bottom { left: 120px; top: 220px; width: 543px; }
-  .left { left: 120px; top: 75px; width: 5px; height: 150px; }
+  .wire-top-right {
+    left: 59%;
+    width: 24%;
+  }
+
+  .wire-left {
+    left: 17%;
+  }
+
+  .wire-right {
+    right: 17%;
+  }
+
+  .wire-bottom {
+    left: 17%;
+    width: 66%;
+  }
 
   .battery {
-    position: absolute;
-    left: 85px;
-    top: 125px;
-    width: 75px;
-    text-align: center;
-  }
-  .battery-icon {
-    font-size: 44px;
-    font-weight: bold;
-    color: #123b66;
+    left: 2%;
+    width: 30%;
+    top: 39%;
+    font-size: 13px;
   }
 
   .switch-box {
-    position: absolute;
-    left: 320px;
-    top: 43px;
-    width: 145px;
-    text-align: center;
+    width: 34%;
+    left: 33%;
+    top: 5%;
+    font-size: 13px;
   }
 
   .switch {
-    margin-top: 8px;
-    background: #d9534f;
-    color: white;
-    border: 0;
-    padding: 11px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
+    min-width: 80px;
+    padding: 9px 8px;
+    font-size: 12px;
   }
-  .switch.on { background: #238636; }
 
   .lamp {
-    position: absolute;
-    right: 70px;
-    top: 108px;
-    width: 100px;
-    text-align: center;
+    width: 30%;
+    right: 0;
+    top: 40%;
+    font-size: 13px;
   }
 
   .bulb {
-    width: 65px;
-    height: 65px;
-    margin: auto;
-    border-radius: 50%;
-    border: 5px solid #555;
-    background: #ddd;
-    transition: .3s;
-  }
-
-  .bulb.on {
-    background: #ffe55c;
-    box-shadow: 0 0 18px 7px rgba(255, 219, 58, .65);
+    width: 55px;
+    height: 55px;
   }
 
   .controls {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 12px;
+    grid-template-columns: 1fr;
   }
 
-  button.test {
-    padding: 14px;
-    border: 0;
-    border-radius: 9px;
-    background: #1473e6;
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
+  .controls button {
+    width: 100%;
+    min-height: 52px;
   }
-
-  button.test:hover { background: #0e5fbd; }
 
   .meter {
-    background: #222;
-    color: #41f46b;
-    font-family: monospace;
-    font-size: 28px;
-    text-align: center;
-    border-radius: 10px;
-    padding: 18px;
-    margin-top: 15px;
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .circuit {
+    min-height: 225px;
   }
 
-  .feedback {
-    margin-top: 12px;
-    padding: 13px;
-    border-radius: 8px;
-    background: #fff5d6;
-    line-height: 1.5;
+  .battery {
+    font-size: 12px;
   }
 
-  .question {
-    margin-top: 15px;
-    border-top: 1px solid #ddd;
-    padding-top: 15px;
+  .lamp {
+    font-size: 12px;
   }
 
-  select {
-    width: 100%;
-    padding: 10px;
-    margin: 7px 0;
-    border-radius: 7px;
-    border: 1px solid #aaa;
+  .switch-box {
+    font-size: 12px;
   }
-
-  .check {
-    padding: 10px 18px;
-    background: #123b66;
-    color: white;
-    border: 0;
-    border-radius: 7px;
-    cursor: pointer;
-  }
-
-  @media(max-width:650px) {
-    .circuit { transform-origin: top left; }
-    .controls { grid-template-columns: 1fr; }
-  }
+}
 </style>
 </head>
 
@@ -202,152 +399,279 @@
       <li>Perform the virtual electrical tests.</li>
       <li>Record and interpret the results.</li>
     </ol>
-    <strong>Safety:</strong> This is a simulation. Actual electrical testing must follow the required safe isolation and testing procedures.
+
+    <strong>Safety:</strong>
+    This is a simulation. Actual electrical testing must follow the required safe isolation and testing procedures.
   </div>
 
+
   <div class="card">
+
     <h2>1. Operate the Circuit</h2>
 
-    <div class="circuit">
-      <div class="wire top-left"></div>
-      <div class="wire top-right"></div>
-      <div class="wire right"></div>
-      <div class="wire bottom"></div>
-      <div class="wire left"></div>
+    <div class="circuit-area">
 
-      <div class="battery">
-        <div class="battery-icon">🔋</div>
-        <strong>12 V</strong><br>
-        Power Source
+      <div class="circuit">
+
+        <!-- WIRES -->
+        <div class="wire-top-left"></div>
+        <div class="wire-top-right"></div>
+        <div class="wire-right"></div>
+        <div class="wire-bottom"></div>
+        <div class="wire-left"></div>
+
+        <!-- POWER SOURCE -->
+        <div class="battery">
+          <div class="battery-icon">🔋</div>
+          <strong>12 V</strong>
+          Power Source
+        </div>
+
+        <!-- SWITCH -->
+        <div class="switch-box">
+          <strong>Switch S1</strong><br>
+
+          <button
+            id="switchBtn"
+            class="switch"
+            onclick="toggleSwitch()">
+            OPEN
+          </button>
+        </div>
+
+        <!-- LAMP -->
+        <div class="lamp">
+          <div id="bulb" class="bulb"></div>
+          <strong>Lamp L1</strong>
+        </div>
+
       </div>
 
-      <div class="switch-box">
-        <strong>Switch S1</strong><br>
-        <button id="switchBtn" class="switch" onclick="toggleSwitch()">OPEN</button>
-      </div>
-
-      <div class="lamp">
-        <div id="bulb" class="bulb"></div>
-        <strong>Lamp L1</strong>
-      </div>
     </div>
+
   </div>
 
+
   <div class="card">
+
     <h2>2. Test the Circuit</h2>
-    <p>Select a test and observe the simulated meter reading.</p>
+
+    <p>
+      Select a test and observe the simulated meter reading.
+    </p>
 
     <div class="controls">
-      <button class="test" onclick="testSupply()">⚡ Measure Supply Voltage</button>
-      <button class="test" onclick="testLamp()">💡 Measure Across Lamp</button>
-      <button class="test" onclick="testSwitch()">🔘 Measure Across Switch</button>
-      <button class="test" onclick="continuity()">🔊 Lamp Continuity Test</button>
+
+      <button class="test" onclick="testSupply()">
+        ⚡ Measure Supply Voltage
+      </button>
+
+      <button class="test" onclick="testLamp()">
+        💡 Measure Across Lamp
+      </button>
+
+      <button class="test" onclick="testSwitch()">
+        🔘 Measure Across Switch
+      </button>
+
+      <button class="test" onclick="continuity()">
+        🔊 Lamp Continuity Test
+      </button>
+
     </div>
 
-    <div id="meter" class="meter">--.--</div>
+    <div id="meter" class="meter">
+      --.--
+    </div>
 
     <div id="feedback" class="feedback">
       Select a test to begin.
     </div>
+
   </div>
 
+
   <div class="card">
+
     <h2>3. Interpret the Test Result</h2>
 
     <div class="question">
-      <label><strong>If the switch is OPEN, what should happen to the lamp?</strong></label>
+
+      <label>
+        <strong>
+          If the switch is OPEN, what should happen to the lamp?
+        </strong>
+      </label>
+
       <select id="answer">
-        <option value="">Select your answer</option>
-        <option value="on">Lamp should illuminate</option>
-        <option value="off">Lamp should not illuminate</option>
-        <option value="short">Circuit should short circuit</option>
+
+        <option value="">
+          Select your answer
+        </option>
+
+        <option value="on">
+          Lamp should illuminate
+        </option>
+
+        <option value="off">
+          Lamp should not illuminate
+        </option>
+
+        <option value="short">
+          Circuit should short circuit
+        </option>
+
       </select>
-      <button class="check" onclick="checkAnswer()">Check Answer</button>
+
+      <button
+        class="check"
+        onclick="checkAnswer()">
+
+        Check Answer
+
+      </button>
+
     </div>
 
     <div id="answerFeedback" class="feedback">
       Your feedback will appear here.
     </div>
+
   </div>
 
 </div>
 
+
 <script>
+
 let switchClosed = false;
 
 function toggleSwitch() {
+
   switchClosed = !switchClosed;
 
   const btn = document.getElementById("switchBtn");
   const bulb = document.getElementById("bulb");
 
   if (switchClosed) {
+
     btn.innerText = "CLOSED";
     btn.classList.add("on");
+
     bulb.classList.add("on");
+
   } else {
+
     btn.innerText = "OPEN";
     btn.classList.remove("on");
+
     bulb.classList.remove("on");
+
   }
 
   document.getElementById("meter").innerText = "--.--";
+
   document.getElementById("feedback").innerText =
     switchClosed
       ? "Switch S1 is CLOSED. The circuit is complete and current can flow."
       : "Switch S1 is OPEN. The circuit is incomplete.";
 }
 
+
 function testSupply() {
-  document.getElementById("meter").innerText = "12.0 V";
+
+  document.getElementById("meter").innerText =
+    "12.0 V";
+
   document.getElementById("feedback").innerText =
     "Supply test: 12.0 V is available from the power source.";
 }
 
+
 function testLamp() {
+
   if (switchClosed) {
-    document.getElementById("meter").innerText = "12.0 V";
+
+    document.getElementById("meter").innerText =
+      "12.0 V";
+
     document.getElementById("feedback").innerText =
       "12 V is measured across the lamp. The lamp is receiving the supply voltage.";
+
   } else {
-    document.getElementById("meter").innerText = "0.0 V";
+
+    document.getElementById("meter").innerText =
+      "0.0 V";
+
     document.getElementById("feedback").innerText =
       "0 V is measured across the lamp because the open switch has interrupted the circuit.";
+
   }
 }
+
 
 function testSwitch() {
+
   if (switchClosed) {
-    document.getElementById("meter").innerText = "0.0 V";
+
+    document.getElementById("meter").innerText =
+      "0.0 V";
+
     document.getElementById("feedback").innerText =
       "A good CLOSED switch has approximately 0 V across it.";
+
   } else {
-    document.getElementById("meter").innerText = "12.0 V";
+
+    document.getElementById("meter").innerText =
+      "12.0 V";
+
     document.getElementById("feedback").innerText =
       "The supply voltage appears across the OPEN switch because it is interrupting the circuit.";
+
   }
 }
 
+
 function continuity() {
-  document.getElementById("meter").innerText = "✓ BEEP";
+
+  document.getElementById("meter").innerText =
+    "✓ BEEP";
+
   document.getElementById("feedback").innerText =
     "Simulation: the lamp filament has continuity. In actual work, continuity testing must be carried out with the circuit safely de-energised.";
 }
 
+
 function checkAnswer() {
-  const answer = document.getElementById("answer").value;
-  const box = document.getElementById("answerFeedback");
+
+  const answer =
+    document.getElementById("answer").value;
+
+  const box =
+    document.getElementById("answerFeedback");
 
   if (answer === "off") {
+
     box.innerHTML =
       "✅ <strong>Correct.</strong> An open switch breaks the circuit, preventing current from flowing through the lamp.";
-  } else if (answer === "") {
-    box.innerText = "Select an answer first.";
-  } else {
+
+  }
+
+  else if (answer === "") {
+
+    box.innerText =
+      "Select an answer first.";
+
+  }
+
+  else {
+
     box.innerHTML =
       "❌ <strong>Try again.</strong> Think about whether current has a complete path when the switch is open.";
+
   }
 }
+
 </script>
 
 </body>
